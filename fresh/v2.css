@@ -626,12 +626,12 @@ a.card__media { display: block; }
 .case-reviews__item { margin: 0; }
 .case-reviews .case-review__play { width: 52px; height: 52px; top: auto; left: auto; right: 12px; bottom: 12px; transform: none; } /* кнопка в углу, лицо видно */
 .case-reviews .case-review__btn:hover .case-review__play { transform: scale(1.12); }
-@media (max-width: 600px) {
-  .case-reviews { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 12px; }
-  .case-reviews__item:first-child, .case-reviews__item--wide { grid-column: 1 / -1; } /* --wide: мэппинг и «Как делали» на Устье — оба во всю ширину */
-  .case-reviews__item:not(:first-child):not(.case-reviews__item--wide) .case-review__btn { width: 100%; margin-inline: 0; border-radius: var(--radius); }
-  .case-reviews__item:not(:first-child):not(.case-reviews__item--wide) .case-review__cap { font-size: 14px; }
-}
+/* Интервью парой вдвое меньше — и на телефоне, и на десктопе: иначе на Устье (4 ролика) столбик растягивает сетку и текст уезжает вниз */
+.case-reviews { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+.case-reviews__item:first-child, .case-reviews__item--wide { grid-column: 1 / -1; } /* --wide: мэппинг и «Как делали» на Устье — оба во всю ширину */
+.case-reviews__item:not(:first-child):not(.case-reviews__item--wide) .case-review__btn { width: 100%; margin-inline: 0; border-radius: var(--radius); }
+.case-reviews__item:not(:first-child):not(.case-reviews__item--wide) .case-review__cap { font-size: 14px; }
+.case-reviews__item:not(:first-child):not(.case-reviews__item--wide) .case-review__play { width: 40px; height: 40px; right: 8px; bottom: 8px; }
 
 /* Кейс: ряд кнопок с видео (как делали, интервью) */
 .case-grid .case-buttons { grid-column: 4 / 13; display: flex; flex-wrap: wrap; gap: 14px 40px; }
@@ -645,7 +645,7 @@ a.card__media { display: block; }
 
 /* Кейс: ссылка-подтверждение в строке «О проекте» через точку (победители конкурса): черный текст, синяя стрелка, при наведении только подчеркивание */
 .case-aside__dot { font-style: normal; color: var(--muted); }
-.case-aside__src { color: inherit; white-space: nowrap; text-decoration: none; text-underline-offset: 3px; }
+.case-aside__src { color: inherit; text-decoration: none; text-underline-offset: 3px; } /* переносится, если колонка узкая; стрелка держится за последнее слово через &nbsp; */
 .case-aside__src:hover { color: inherit; text-decoration: underline; }
 .case-aside__src i { font-style: normal; color: var(--accent); }
 

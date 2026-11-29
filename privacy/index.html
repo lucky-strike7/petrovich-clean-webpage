@@ -2,88 +2,236 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" as="font" href="../fonts/Milligram-Medium.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="../fonts/MilligramText-Regular.woff2" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#F6F6F3">
   <title>Политика обработки персональных данных | студия братьев Петрович</title>
   <meta name="description" content="Как студия братьев Петрович обрабатывает персональные данные: что собираем, зачем, сколько храним и как отозвать согласие.">
-  <link rel="stylesheet" href="../fresh/fresh.css?v=1121d">
+
   <link rel="canonical" href="https://petrovichbrothers.ru/privacy/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Студия братьев Петрович">
+  <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Политика обработки персональных данных | студия братьев Петрович">
   <meta property="og:description" content="Как студия братьев Петрович обрабатывает персональные данные: что собираем, зачем, сколько храним и как отозвать согласие.">
   <meta property="og:url" content="https://petrovichbrothers.ru/privacy/">
   <meta property="og:image" content="https://petrovichbrothers.ru/fresh/media/og-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="Интерактивные экспонаты студии братьев Петрович">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Студия братьев Петрович",
+  "alternateName": [
+    "Petrovich Brothers"
+  ],
+  "url": "https://petrovichbrothers.ru/",
+  "logo": "https://petrovichbrothers.ru/fresh/logo-vertical.svg",
+  "email": "art@petrovichbrothers.ru",
+  "telephone": "+7 915 197-86-52",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "ул. Бауманская, 6, стр. 2",
+    "addressLocality": "Москва",
+    "addressCountry": "RU"
+  },
+  "sameAs": [
+    "https://www.youtube.com/@PetrovichBrothers-b7q",
+    "https://t.me/artem_petrovich_1"
+  ],
+  "@id": "https://petrovichbrothers.ru/#organization"
+}
+  </script>
+  <link rel="stylesheet" href="../fresh/fresh.css?v=1129f">
+  <link rel="stylesheet" href="../fresh/v2.css?v=150">
+  <script>
+    document.documentElement.classList.add('js');
+    /*
+      --vh — сотая доля высоты экрана, запомненная при загрузке. На телефоне высоты считаем от нее, а не от svh:
+      встроенный браузер Telegram меняет высоту окна, когда показывает свою панель, и страница прыгала.
+      Пересчитываем только при смене ширины (поворот телефона).
+    */
+    (() => {
+      const h = document.documentElement;
+      const set = () => h.style.setProperty('--vh', `${innerHeight / 100}px`);
+      let w = innerWidth; set();
+      addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; set(); } });
+    })();
+  </script>
 </head>
-<body class="doc-page">
+<body class="page-v2 page-privacy">
 
-  <header class="top top--doc">
-    <a class="top__logo" href="../" aria-label="Студия братьев Петрович — на главную">
+  <header class="top top--v2">
+    <script src="../fresh/header-state.js?v=1"></script>
+    <a class="top__logo" href="../" aria-label="Студия братьев Петрович, на главную">
       <img src="../fresh/logo-vertical.svg" alt="Petrovich Brothers" width="244" height="121">
     </a>
-    <nav class="top__nav">
-      <a href="../#projects">Проекты</a>
-      <a href="../#process">Студия</a>
+    <nav class="top__nav" aria-label="Основное меню">
+      <a class="top__reel" href="#showreel" data-video="../Video/showreel.mp4" data-video-widths="1280 720 1920" data-video-mobile="../Video/showreel-m.mp4" data-video-mobile-ratio="4 / 5" data-title="Шоурил студии братьев Петрович"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg><span class="top__reel-t"><span class="top__reel-sizer" aria-hidden="true">Смотреть</span><span class="top__reel-a">Шоурил</span><span class="top__reel-b" aria-hidden="true">Смотреть</span></span></a>
+      <div class="top__dd">
+        <a class="is-on" href="../works/">Работы <i aria-hidden="true"></i></a>
+        <div class="top__menu mega">
+          <div class="mega__what"><h4>Что делаем</h4><ul class="mega__big"><li><a href="../works/interactive/" data-peek="../fresh/media/archive/referus.jpg" data-peek-video="../fresh/media/archive/referus-preview.mp4"><span>Интерактивные экспонаты</span></a></li><li><a href="../works/mapping/" data-peek="../fresh/media/strana-sveta.webp" data-peek-video="../fresh/media/strana-sveta.mp4"><span>Мэппинг</span></a></li><li><a href="../works/event-graphics/" data-peek="../fresh/media/archive/premiarb.jpg" data-peek-video="../fresh/media/archive/premiarb-preview.mp4"><span>Графика для&nbsp;мероприятия</span></a></li><li><a href="../works/product-design/" data-peek="../cases/cyberbug/media/cb-hero.webp"><span>Дизайн продукта</span></a></li></ul><ul class="mega__small"><li><a href="../works/video/"><span>Видео и&nbsp;<span class="nowrap">3D-анимация</span></span></a></li><li><a href="../works/websites/"><span>Сайты</span></a></li><li><a href="../works/annual-reports/"><span>Годовые отчеты</span></a></li><li><a href="../works/spaces/"><span>Оформление пространств</span></a></li></ul></div>
+          <div class="mega__who"><h4>Для&nbsp;кого <a class="mega__all" href="../works/"><span>Все работы</span>&nbsp;→</a></h4><ul class="mega__big"><li><a href="../works/museums/" data-peek="../fresh/media/shturval-peek.webp" data-peek-video="../fresh/media/shturval-peek.mp4"><span>Музеи</span></a></li><li><a href="../works/exhibitions/" data-peek="../fresh/media/khakasy-peek.webp" data-peek-video="../fresh/media/khakasy-peek.mp4"><span>Выставки</span></a></li></ul><ul class="mega__small"><li><a href="../works/stand-builders/"><span>Застройщики стендов</span></a></li><li><a href="../works/film/"><span>Кино</span></a></li><li><a href="../works/regions/"><span>Регионы и&nbsp;города</span></a></li><li><a href="../works/events/"><span>Организаторы мероприятий</span></a></li><li><a href="../works/developers/"><span>Девелоперы</span></a></li><li><a href="../works/industry/"><span>Промышленность</span></a></li></ul></div>
+        </div>
+      </div>
+      <a href="../services/">Услуги</a>
+      <a href="../prices/">Цены</a>
+      <a href="../about/">О&nbsp;студии</a>
+      <a href="#contact" data-panel>Контакты</a>
     </nav>
-    <a class="top__btn" href="../#contact">Контакты</a>
+    <a class="top__reel top__reel--m" aria-label="Шоурил" href="#showreel" data-video="../Video/showreel.mp4" data-video-widths="1280 720 1920" data-video-mobile="../Video/showreel-m.mp4" data-video-mobile-ratio="4 / 5" data-title="Шоурил студии братьев Петрович"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></a><button class="top__burger" type="button" aria-expanded="false" aria-controls="msheet" aria-label="Меню"><i></i><i></i><i></i></button>
   </header>
-  <main class="doc">
-    <h1 class="doc__title">Политика обработки персональных данных</h1>
-    <p class="doc__date">Редакция от&nbsp;18&nbsp;ноября 2026</p>
 
-    <h2>1. Кто обрабатывает данные</h2>
-    <p>Оператор персональных данных&nbsp;— индивидуальный предприниматель Петрович Артем Михайлович, ИНН&nbsp;772338970912, ОГРНИП&nbsp;323774600363674, адрес для&nbsp;обращений: Москва, ул.&nbsp;Бауманская, 6, стр.&nbsp;2 (далее&nbsp;— «студия», «мы»). Сайт студии: petrovichbrothers.ru.</p>
-    <p>По&nbsp;всем вопросам о&nbsp;персональных данных пишите на&nbsp;<a href="mailto:art@petrovichbrothers.ru">art@petrovichbrothers.ru</a>.</p>
-    <p>Политика составлена по&nbsp;Федеральному закону №&nbsp;<span class="nowrap">152-ФЗ</span> «О&nbsp;персональных данных» и&nbsp;относится ко&nbsp;всем данным, которые мы получаем через&nbsp;этот сайт.</p>
+  <main>
+    <div class="doc">
+      <h1 class="doc__title">Политика обработки персональных данных</h1>
+      <p class="doc__date">Редакция от&nbsp;18&nbsp;ноября 2026</p>
 
-    <h2>2. Какие данные мы получаем</h2>
-    <ul>
-      <li>Номер телефона, который вы оставляете в&nbsp;форме «Перезвоните мне».</li>
-      <li>Данные, которые вы сами сообщаете, когда пишете нам на&nbsp;почту или&nbsp;в&nbsp;Telegram: имя, контакты, сведения о&nbsp;проекте.</li>
-      <li>Данные собственного счетчика PB Search: служебные идентификаторы браузера и&nbsp;сессии, просмотренные страницы, время активности, глубина прокрутки, просмотры видео и&nbsp;переходы к&nbsp;контактам. Если вы перешли по&nbsp;специальной ссылке из&nbsp;письма, посещение может быть связано с&nbsp;этим переходом. Содержимое полей формы в&nbsp;этот счетчик не&nbsp;передается.</li>
-      <li>Технические данные о&nbsp;посещении сайта, которые собирает сервис Яндекс Метрика с&nbsp;помощью файлов cookie: <span class="nowrap">IP-адрес</span>, сведения о&nbsp;браузере и&nbsp;устройстве, город, источник перехода, просмотренные страницы и&nbsp;действия на&nbsp;сайте, включая запись действий (Вебвизор).</li>
-      <li>Технические данные о&nbsp;посещении сайта, которые собирает пиксель Авито с&nbsp;помощью файлов cookie: <span class="nowrap">IP-адрес</span>, сведения о&nbsp;браузере и&nbsp;устройстве, источник перехода и&nbsp;просмотренные страницы.</li>
-    </ul>
+      <h2>1. Кто обрабатывает данные</h2>
+      <p>Оператор персональных данных&nbsp;— индивидуальный предприниматель Петрович Артем Михайлович, ИНН&nbsp;772338970912, ОГРНИП&nbsp;323774600363674, адрес для&nbsp;обращений: Москва, ул.&nbsp;Бауманская, 6, стр.&nbsp;2 (далее&nbsp;— «студия», «мы»). Сайт студии: petrovichbrothers.ru.</p>
+      <p>По&nbsp;всем вопросам о&nbsp;персональных данных пишите на&nbsp;<a href="mailto:art@petrovichbrothers.ru">art@petrovichbrothers.ru</a>.</p>
+      <p>Политика составлена по&nbsp;Федеральному закону №&nbsp;<span class="nowrap">152-ФЗ</span> «О&nbsp;персональных данных» и&nbsp;относится ко&nbsp;всем данным, которые мы получаем через&nbsp;этот сайт.</p>
 
-    <h2>3. Зачем</h2>
-    <ul>
-      <li>Чтобы перезвонить вам и&nbsp;обсудить проект, подготовить предложение и&nbsp;договор.</li>
-      <li>Чтобы понимать, как люди пользуются сайтом, и&nbsp;делать его удобнее. Эти данные мы смотрим только в&nbsp;обобщенном виде.</li>
-      <li>Чтобы оценивать, сколько посетителей приходит на&nbsp;сайт из&nbsp;объявлений студии на&nbsp;Авито.</li>
-    </ul>
+      <h2>2. Какие данные мы получаем</h2>
+      <ul>
+        <li>Номер телефона, который вы оставляете в&nbsp;форме «Перезвоните мне».</li>
+        <li>Данные, которые вы сами сообщаете, когда пишете нам на&nbsp;почту или&nbsp;в&nbsp;Telegram: имя, контакты, сведения о&nbsp;проекте.</li>
+        <li>Данные собственного счетчика PB Search: служебные идентификаторы браузера и&nbsp;сессии, просмотренные страницы, время активности, глубина прокрутки, просмотры видео и&nbsp;переходы к&nbsp;контактам. Если вы перешли по&nbsp;специальной ссылке из&nbsp;письма, посещение может быть связано с&nbsp;этим переходом. Содержимое полей формы в&nbsp;этот счетчик не&nbsp;передается.</li>
+        <li>Технические данные о&nbsp;посещении сайта, которые собирает сервис Яндекс Метрика с&nbsp;помощью файлов cookie: <span class="nowrap">IP-адрес</span>, сведения о&nbsp;браузере и&nbsp;устройстве, город, источник перехода, просмотренные страницы и&nbsp;действия на&nbsp;сайте, включая запись действий (Вебвизор).</li>
+        <li>Технические данные о&nbsp;посещении сайта, которые собирает пиксель Авито с&nbsp;помощью файлов cookie: <span class="nowrap">IP-адрес</span>, сведения о&nbsp;браузере и&nbsp;устройстве, источник перехода и&nbsp;просмотренные страницы.</li>
+      </ul>
 
-    <h2>4. На&nbsp;каком основании</h2>
-    <p>Номер телефона мы обрабатываем на&nbsp;основании вашего <a href="../consent/">согласия</a>, которое вы даете, отмечая галочку в&nbsp;форме. Данные из&nbsp;переписки о&nbsp;проекте&nbsp;— для&nbsp;подготовки и&nbsp;заключения договора по&nbsp;вашей инициативе.</p>
+      <h2>3. Зачем</h2>
+      <ul>
+        <li>Чтобы перезвонить вам и&nbsp;обсудить проект, подготовить предложение и&nbsp;договор.</li>
+        <li>Чтобы понимать, как люди пользуются сайтом, и&nbsp;делать его удобнее. Эти данные мы смотрим только в&nbsp;обобщенном виде.</li>
+        <li>Чтобы оценивать, сколько посетителей приходит на&nbsp;сайт из&nbsp;объявлений студии на&nbsp;Авито.</li>
+      </ul>
 
-    <h2>5. Как обрабатываем</h2>
-    <p>Мы собираем, записываем, храним, уточняем, используем и&nbsp;удаляем данные, в&nbsp;том числе с&nbsp;помощью компьютера. Мы не&nbsp;продаем данные. Номер телефона и&nbsp;переписку мы не&nbsp;передаем для&nbsp;рекламы.</p>
-    <p>Для&nbsp;работы мы пользуемся сервисами:</p>
-    <ul>
-      <li>заявка из&nbsp;формы приходит на&nbsp;почту студии и&nbsp;в&nbsp;Telegram-бот студии. Telegram принадлежит иностранной компании, поэтому номер телефона при&nbsp;этом может передаваться за&nbsp;рубеж;</li>
-      <li>Яндекс Метрика (ООО «Яндекс») собирает и&nbsp;обрабатывает технические данные о&nbsp;посещении сайта по&nbsp;своим правилам;</li>
-      <li>Авито (ООО «КЕХ еКоммерц») собирает и&nbsp;обрабатывает технические данные о&nbsp;посещении сайта по&nbsp;своим правилам, чтобы показывать нам статистику переходов из&nbsp;объявлений.</li>
-    </ul>
-    <p>Мы защищаем данные организационными и&nbsp;техническими мерами: доступ к&nbsp;заявкам есть только у&nbsp;сотрудников студии, которые ведут проекты.</p>
+      <h2>4. На&nbsp;каком основании</h2>
+      <p>Номер телефона мы обрабатываем на&nbsp;основании вашего <a href="../consent/">согласия</a>, которое вы даете, отмечая галочку в&nbsp;форме. Данные из&nbsp;переписки о&nbsp;проекте&nbsp;— для&nbsp;подготовки и&nbsp;заключения договора по&nbsp;вашей инициативе.</p>
 
-    <h2>6. Сколько храним</h2>
-    <p>Номер телефона и&nbsp;переписку&nbsp;— пока обсуждаем проект и&nbsp;работаем по&nbsp;нему, но&nbsp;не&nbsp;дольше 3&nbsp;лет после&nbsp;последнего контакта, если вы раньше не&nbsp;отзовете согласие. Затем удаляем. Данные Яндекс Метрики и&nbsp;Авито хранятся в&nbsp;этих сервисах по&nbsp;их правилам.</p>
+      <h2>5. Как обрабатываем</h2>
+      <p>Мы собираем, записываем, храним, уточняем, используем и&nbsp;удаляем данные, в&nbsp;том числе с&nbsp;помощью компьютера. Мы не&nbsp;продаем данные. Номер телефона и&nbsp;переписку мы не&nbsp;передаем для&nbsp;рекламы.</p>
+      <p>Для&nbsp;работы мы пользуемся сервисами:</p>
+      <ul>
+        <li>заявка из&nbsp;формы приходит на&nbsp;почту студии и&nbsp;в&nbsp;Telegram-бот студии. Telegram принадлежит иностранной компании, поэтому номер телефона при&nbsp;этом может передаваться за&nbsp;рубеж;</li>
+        <li>Яндекс Метрика (ООО «Яндекс») собирает и&nbsp;обрабатывает технические данные о&nbsp;посещении сайта по&nbsp;своим правилам;</li>
+        <li>Авито (ООО «КЕХ еКоммерц») собирает и&nbsp;обрабатывает технические данные о&nbsp;посещении сайта по&nbsp;своим правилам, чтобы показывать нам статистику переходов из&nbsp;объявлений.</li>
+      </ul>
+      <p>Мы защищаем данные организационными и&nbsp;техническими мерами: доступ к&nbsp;заявкам есть только у&nbsp;сотрудников студии, которые ведут проекты.</p>
 
-    <h2>7. Ваши права</h2>
-    <p>Вы можете узнать, какие ваши данные у&nbsp;нас есть, попросить их&nbsp;исправить или&nbsp;удалить, а&nbsp;также отозвать согласие. Для&nbsp;этого напишите на&nbsp;<a href="mailto:art@petrovichbrothers.ru">art@petrovichbrothers.ru</a>. Ответим в&nbsp;течение 10&nbsp;рабочих дней. Если вы считаете, что мы нарушаем ваши права, вы можете обратиться в&nbsp;Роскомнадзор.</p>
+      <h2>6. Сколько храним</h2>
+      <p>Номер телефона и&nbsp;переписку&nbsp;— пока обсуждаем проект и&nbsp;работаем по&nbsp;нему, но&nbsp;не&nbsp;дольше 3&nbsp;лет после&nbsp;последнего контакта, если вы раньше не&nbsp;отзовете согласие. Затем удаляем. Данные Яндекс Метрики и&nbsp;Авито хранятся в&nbsp;этих сервисах по&nbsp;их правилам.</p>
 
-    <h2>8. Файлы cookie</h2>
-    <p>Cookie&nbsp;— небольшие файлы, которые сайт сохраняет в&nbsp;браузере. Мы используем их только для&nbsp;Яндекс Метрики и&nbsp;пикселя Авито. Оба счетчика запускаются автоматически на&nbsp;основном домене сайта. Для&nbsp;собственного счетчика используются localStorage и&nbsp;sessionStorage браузера. Он не&nbsp;запускается при&nbsp;включенном Do Not Track. Отключить cookie можно в&nbsp;настройках браузера: сайт продолжит работать.</p>
+      <h2>7. Ваши права</h2>
+      <p>Вы можете узнать, какие ваши данные у&nbsp;нас есть, попросить их&nbsp;исправить или&nbsp;удалить, а&nbsp;также отозвать согласие. Для&nbsp;этого напишите на&nbsp;<a href="mailto:art@petrovichbrothers.ru">art@petrovichbrothers.ru</a>. Ответим в&nbsp;течение 10&nbsp;рабочих дней. Если вы считаете, что мы нарушаем ваши права, вы можете обратиться в&nbsp;Роскомнадзор.</p>
 
-    <h2>9. Изменения</h2>
-    <p>Мы можем обновлять политику. Новая редакция действует с&nbsp;момента публикации на&nbsp;этой странице.</p>
+      <h2>8. Файлы cookie</h2>
+      <p>Cookie&nbsp;— небольшие файлы, которые сайт сохраняет в&nbsp;браузере. Мы используем их только для&nbsp;Яндекс Метрики и&nbsp;пикселя Авито. Оба счетчика запускаются автоматически на&nbsp;основном домене сайта. Для&nbsp;собственного счетчика используются localStorage и&nbsp;sessionStorage браузера. Он не&nbsp;запускается при&nbsp;включенном Do Not Track. Отключить cookie можно в&nbsp;настройках браузера: сайт продолжит работать.</p>
 
+      <h2>9. Изменения</h2>
+      <p>Мы можем обновлять политику. Новая редакция действует с&nbsp;момента публикации на&nbsp;этой странице.</p>
+
+    </div>
+
+    <section class="contact" id="contact">
+      <p class="contact__lead reveal">Есть проект экспозиции или&nbsp;задача по&nbsp;отдельному экспонату?<br>Пришлите материалы и&nbsp;сроки, обсудим. Даем скидку за&nbsp;срочность</p>
+      <h2 class="contact__title">
+        <span class="line"><span>Давайте <span class="acc">сделаем</span></span></span>
+        <span class="line"><span><span class="acc">экспонат</span> <i class="pill"><video data-src="../fresh/media/mengiry.mp4" data-poster="../fresh/media/mengiry.webp" muted loop playsinline data-lazy preload="none"></video></i></span></span>
+      </h2>
+      <div class="contact__links">
+        <div class="contact__ways">
+          <a class="contact__mail" href="mailto:art@petrovichbrothers.ru">art@petrovichbrothers.ru</a>
+          <a class="contact__mail" href="tel:+79151978652">+7&nbsp;915&nbsp;<span class="nowrap">197-86-52</span></a>
+          <a class="contact__mail contact__tg" href="https://t.me/artem_petrovich_1" target="_blank" rel="noopener">Telegram&nbsp;↗</a>
+          <a class="yt yt--m" href="https://www.youtube.com/@PetrovichBrothers-b7q" target="_blank" rel="noopener" aria-label="YouTube-канал студии"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9" fill="currentColor"/><path d="M19.5 10v14l12-7z" fill="#111110"/></svg></a>
+        </div>
+        <a class="contact__btn contact__btn--m" href="https://t.me/artem_petrovich_1" target="_blank" rel="noopener">Написать в&nbsp;Telegram ↗</a>
+
+        <form class="callback contact__form" novalidate>
+          <div class="contact__row">
+            <input class="cpanel__input" type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="телефон" aria-label="Телефон">
+            <button class="cpanel__btn" type="submit">Перезвоните мне</button>
+          </div>
+          <label class="callback__agree"><input type="checkbox" name="agree"><span><a class="callback__doc" href="../consent/" target="_blank">Согласие на&nbsp;обработку персональных данных</a></span></label>
+          <p class="callback__msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <p class="contact__foot"><span>Москва, ул.&nbsp;Бауманская, 6, стр.&nbsp;2<span class="contact__sep" aria-hidden="true">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a class="contact__doc" href="../privacy/">Политика конфиденциальности</a></span><a class="yt" href="https://www.youtube.com/@PetrovichBrothers-b7q" target="_blank" rel="noopener" aria-label="YouTube-канал студии"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="9" fill="currentColor"/><path d="M19.5 10v14l12-7z" fill="#111110"/></svg></a><span class="contact__legal"><span>ИП П<span class="stress">е</span>трович А.&nbsp;М.</span><span class="contact__sep" aria-hidden="true">&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>ИНН&nbsp;772338970912</span><span class="contact__sep" aria-hidden="true">&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>ОГРНИП&nbsp;323774600363674</span><span class="contact__sep" aria-hidden="true">&nbsp;&nbsp;·&nbsp;&nbsp;</span><span class="contact__legal-mail"><a href="mailto:art@petrovichbrothers.ru">art@petrovichbrothers.ru</a></span></span></p>
+    </section>
   </main>
+
+  <aside class="cpanel" id="cpanel" aria-label="Контакты" inert>
+    <span class="cpanel__grip" aria-hidden="true"></span>
+    <button class="cpanel__close" type="button" aria-label="Закрыть"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 3 25 25M25 3 3 25"/></svg></button>
+    <div class="cpanel__top">
+      <p class="cpanel__title">Давайте сделаем<br>экспонат</p>
+      <form class="callback cpanel__form" novalidate>
+        <input class="cpanel__input" type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="телефон" aria-label="Телефон">
+        <label class="callback__agree"><input type="checkbox" name="agree"><span><a class="callback__doc" href="../consent/" target="_blank">Согласие на&nbsp;обработку<br>персональных данных</a></span></label>
+        <button class="cpanel__btn" type="submit">Перезвоните мне</button>
+        <p class="callback__msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="cpanel__ways">
+      <a href="mailto:art@petrovichbrothers.ru">art@petrovichbrothers.ru</a>
+      <a href="tel:+79151978652">+7&nbsp;915&nbsp;<span class="nowrap">197-86-52</span></a>
+      <a href="https://t.me/artem_petrovich_1" target="_blank" rel="noopener">Telegram&nbsp;↗</a>
+    </div>
+  </aside>
+
+  <a class="badge" href="#contact" aria-label="Контакты">
+    <span class="badge__label roll"><span>Контакты</span><span aria-hidden="true">Написать нам</span></span>
+    <span class="badge__arrow" aria-hidden="true">→</span>
+  </a>
+
+
+  <div class="msheet" id="msheet" role="dialog" aria-label="Меню">
+    <span class="msheet__grip" aria-hidden="true"></span>
+    <button class="msheet__close" type="button" aria-label="Закрыть"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 3 25 25M25 3 3 25"/></svg></button>
+    <div class="msheet__main">
+      <a href="../works/" aria-current="page">Все работы</a>
+    </div>
+    <div class="mtags">
+      <div class="mtags__group" role="group" aria-label="Что делаем"><ul class="mtags__big"><li><a href="../works/interactive/">Интерактивные экспонаты</a></li><li><a href="../works/mapping/">Мэппинг</a></li><li><a href="../works/event-graphics/">Графика для&nbsp;мероприятия</a></li><li><a href="../works/product-design/">Дизайн продукта</a></li></ul><ul class="mtags__small"><li><a href="../works/video/">Видео и&nbsp;<span class="nowrap">3D-анимация</span></a></li><li><a href="../works/websites/">Сайты</a></li><li><a href="../works/annual-reports/">Годовые отчеты</a></li><li><a href="../works/spaces/">Оформление пространств</a></li></ul></div>
+      <div class="mtags__group" role="group" aria-label="Для кого"><ul class="mtags__big"><li><a href="../works/museums/">Музеи</a></li><li><a href="../works/exhibitions/">Выставки</a></li></ul><ul class="mtags__small"><li><a href="../works/stand-builders/">Застройщики стендов</a></li><li><a href="../works/film/">Кино</a></li><li><a href="../works/regions/">Регионы и&nbsp;города</a></li><li><a href="../works/events/">Организаторы мероприятий</a></li><li><a href="../works/developers/">Девелоперы</a></li><li><a href="../works/industry/">Промышленность</a></li></ul></div>
+    </div>
+    <div class="msheet__main msheet__main--after"><a href="../services/">Услуги</a><a href="../prices/">Цены</a><a href="../about/">О студии</a><a href="#contact">Контакты</a>
+    </div>
+  </div>
+  <div class="msheet__shade"></div>
+
+  <a class="orb" href="#contact" data-panel aria-label="Контакты">
+    <span class="orb__ring"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="orb-c" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/></defs>
+      <text><textPath href="#orb-c" textLength="230" lengthAdjust="spacing">КОНТАКТЫ · НАПИСАТЬ НАМ · </textPath></text></svg></span>
+    <span class="orb__arrow" aria-hidden="true">→</span>
+  </a>
+
+  <div class="cursor" aria-hidden="true"><span></span></div>
+
+  <div class="peek" aria-hidden="true"><div class="peek__c"><img alt=""></div></div>
+
+  <dialog class="modal" aria-label="Видео">
+    <button class="modal__close" type="button" aria-label="Закрыть">✕</button>
+    <video class="modal__video" controls playsinline></video>
+  </dialog>
+
+  <script src="../fresh/fresh.js?v=1127b"></script>
+  <script src="../fresh/v2.js?v=37"></script>
   <script src="../fresh/cookies.js?v=1119i"></script>
 </body>
 </html>

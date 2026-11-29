@@ -9,6 +9,7 @@ STEPS = [
     ('make_services.py', '/services/ — услуги'),
     ('make_prices.py', '/prices/ — цены'),
     ('make_about.py', '/about/ — студия'),
+    ('make_docs.py', '/privacy/ и /consent/ — политика и согласие'),
     ('make_works.py', '/works/ — «Работы, которыми мы гордимся»'),
     ('make_tags.py', '/works/<тег>/ — страницы тегов'),
     ('make_landing.py', '/works/interactive/ — посадочная «Интерактивные экспонаты»'),
