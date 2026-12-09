@@ -130,7 +130,7 @@
       if (e.isIntersecting && !reduce && !saveData && !backgroundBlocked()) { hydrateVideo(v); v.play().catch(() => {}); } else v.pause();
     }
   }, { threshold: 0.2 });
-  document.querySelectorAll('.reel video, .pill video, .case-loop video').forEach((v) => vio.observe(v));
+  document.querySelectorAll('.reel video, .pill video, .case-loop video, .svc__video video, .plate__loop video').forEach((v) => vio.observe(v));
 
   /*
     Ролики в карточках проектов: стоят на первом кадре, пока карточку не докрутили.
@@ -359,6 +359,24 @@
       });
       card.addEventListener('mouseleave', () => { card.classList.remove('is-previewing'); v?.pause(); });
     });
+  }
+
+  // Примеры на посадочных (.svc__works): на касаниях наведения нет, поэтому петля играет, пока карточка на экране
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const svcIO = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const card = e.target; let v = card.querySelector('.work__media video');
+        if (e.isIntersecting && !backgroundBlocked() && !reduce && !saveData) {
+          if (!v) {
+            v = document.createElement('video');
+            v.src = card.dataset.preview; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('aria-hidden', 'true');
+            card.querySelector('.work__media').append(v);
+          }
+          card.classList.add('is-previewing'); v.play().catch(() => {});
+        } else if (v) { card.classList.remove('is-previewing'); v.pause(); }
+      }
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.svc__works .work[data-preview]').forEach((card) => svcIO.observe(card));
   }
 
   /* Окно с полным видеообзором */

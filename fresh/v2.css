@@ -806,3 +806,69 @@ button.card__kind { background: none; border: 0; padding: 0; text-align: left; j
 @media (max-width: 600px) {
   .top__ctx { max-width: calc(100% - 2 * var(--pad) - 120px); }
 }
+
+/* Блок услуги на посадочных («Выставки»: интерактив и видео для стенда; «Музеи»: тачскрины).
+   Серая плашка в полях страницы, как у «Видео для музейной экспозиции». Тексты — в _src/exhibitions-services.html и _src/museum-touch.html */
+.works-mix > .svc {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 3vw, 40px);
+  --svc-in: clamp(20px, 2.4vw, 40px);
+  margin: clamp(72px, 8vw, 136px) var(--pad); padding: var(--svc-in);
+  border-radius: var(--radius); background: rgba(127, 127, 127, .1);
+}
+.works-mix > .svc + .svc, .works-mix > .svc + .museum-film { margin-top: calc(-1 * clamp(40px, 5vw, 96px)); }
+.svc h2 { font-size: clamp(28px, 3vw, 48px); line-height: 1.06; }
+.svc h3 { margin-top: 28px; font-size: clamp(18px, 1.4vw, 22px); line-height: 1.2; }
+.svc p, .svc li, .svc .text-link { font: 400 18px/1.45 var(--font-text); }
+.svc p { margin: 16px 0 0; }
+.svc__copy ul { margin: 10px 0 0; padding-left: 1.2em; }
+.svc figure { margin: 0; }
+.svc img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); background: #111; }
+.svc figcaption { margin-top: 9px; font: 400 15px/1.4 var(--font-text); color: var(--muted); text-wrap: balance; }
+.svc__copy { max-width: 36em; }
+.svc__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; }
+.svc__head h2 { max-width: 16em; }
+.svc__copy > p:first-of-type { margin-top: 16px; }
+.svc__links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 24px !important; }
+.svc__next { max-width: 44em; margin: 0 !important; }
+.svc__copy > .text-link { display: inline-block; margin-top: 20px; }
+/* Примеры на «Выставках»: плитки как в сетке работ ниже (название, подпись, петля при наведении), кадр 16:9 */
+.svc__works { margin: 0; padding: 0; list-style: none; gap: 40px 20px; }
+.svc__works .work__media { aspect-ratio: 16 / 9; }
+.svc__works .work__meta { max-width: 26em; }
+.svc__works .work__title { font-size: clamp(22px, 1.9vw, 34px); }
+/* «Видео для выставочного стенда» — плашка как «Из опыта на площадках»: текст слева, петля справа, нажатие ведет в кейс */
+.svc + .plate--svc { margin-top: 0; }
+.plate--svc .plate__links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.plate__loop video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.plate__cap { margin-top: 10px; font: 400 15px/1.4 var(--font-text); color: var(--muted); }
+/* Ролик в блоке «Музеев» про тачскрины: скругленная рамка 2:1, как у кадров */
+.svc__video { position: relative; overflow: hidden; border-radius: var(--radius); background: #111; aspect-ratio: 2 / 1; }
+.svc__video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.svc__steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+
+@media (min-width: 901px) {
+  .works-mix > .svc { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; padding-block: clamp(32px, 3vw, 48px); }
+  .svc > * { grid-column: 1 / -1; }
+  .svc--video .svc__shot { grid-column: 1 / 8; align-self: start; }
+  .svc--video .svc__copy { grid-column: 8 / -1; }
+  .svc--museum .svc__copy { grid-column: 1 / 6; max-width: 32em; }
+  .svc--museum .svc__steps, .svc--museum .svc__clip { grid-column: 6 / -1; }
+  .svc--museum, .svc--video { align-items: center; }
+}
+@media (max-width: 900px) {
+  .svc__works { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .works-mix > .svc { --svc-in: 16px; margin: 56px var(--pad); gap: 24px; }
+  .works-mix > .svc + .svc, .works-mix > .svc + .museum-film { margin-top: 0; }
+  .svc p, .svc li, .svc .text-link { font-size: 16px; }
+  /* Здесь не лента вбок, как у .works на телефоне, а колонка: у примеров по два предложения */
+  .svc__works { display: grid; grid-template-columns: 1fr; gap: 32px; overflow: visible; margin-inline: 0; padding-inline: 0; }
+  .svc__works .work__media { border-radius: var(--radius); }
+  .plate__cap { font-size: 14px; }
+  .svc__steps { grid-template-columns: 1fr; gap: 16px; }
+  .svc figcaption { font-size: 14px; }
+}
+@media (hover: none) {
+  .svc .text-link { text-decoration: none; background-size: 0 1px; }
+}

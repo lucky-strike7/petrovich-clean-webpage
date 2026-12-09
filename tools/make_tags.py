@@ -143,12 +143,21 @@ def build(slug):
         siblings = tx['siblings']
 
     museum_film = ''
+    grid = entries
     if slug == 'museums':
-        with open(os.path.join(SITE, '_src/museum-video.html'), encoding='utf-8') as source:
+        # После Херсонеса: тачскрины (игра со сборкой корабля), затем видео для экспозиции
+        for name in ('museum-touch.html', 'museum-video.html'):
+            with open(os.path.join(SITE, '_src', name), encoding='utf-8') as source:
+                museum_film += source.read()
+    if slug == 'exhibitions':
+        # После Хакасии: две услуги стенда. Их примеры (Реферус, Эталон, Донстрой, Роснано) в сетке ниже не повторяем.
+        with open(os.path.join(SITE, '_src/exhibitions-services.html'), encoding='utf-8') as source:
             museum_film = source.read()
+        featured = set(re.findall(r'href="works/([\w-]+)/"', museum_film))
+        grid = [e for e in entries if e['id'] not in featured]
     # Музеи: крупно оба больших проекта (Херсонес и Хакасия), остальное маленькими карточками
     big = {0, 1} if slug == 'museums' else None
-    works = p.works_mix(entries, after_first=museum_film, big=big)
+    works = p.works_mix(grid, after_first=museum_film, big=big)
     if slug == 'interactive':
         # Сохраняем крупные карточки и старые якоря посадочной.
         anchors = {'stol': 'khakasia', 'skanery': 'scanner'}
