@@ -151,6 +151,7 @@
   if (matchMedia('(max-width: 600px)').matches) {
     document.querySelectorAll('.case-review__btn').forEach((btn) => {
       if (btn.closest('.case-reviews__item:not(:first-child)')) return;
+      if (btn.dataset.videoRatio) return; // вертикальный шорт: на месте горизонтальной обложки он не помещается — открываем окно 9:16
       const copy = btn.cloneNode(true);
       btn.replaceWith(copy);
       copy.addEventListener('click', () => {

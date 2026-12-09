@@ -872,3 +872,28 @@ button.card__kind { background: none; border: 0; padding: 0; text-align: left; j
 @media (hover: none) {
   .svc .text-link { text-decoration: none; background-size: 0 1px; }
 }
+
+/* Кейс с подписями под картинками (счетчик): картинка скруглена, подпись серым под ней; пары и тройки в ряд */
+.case-grid .case-fig { background: none; overflow: visible; border-radius: 0; margin: 0; }
+.case-fig img { display: block; width: 100%; height: auto; border-radius: var(--radius); background: var(--line); }
+.case-fig figcaption { max-width: 40em; margin-top: 12px; font-family: var(--font-text); font-weight: 400; font-size: 16px; line-height: 1.4; color: var(--muted); text-wrap: balance; }
+.case-grid .case-row { grid-column: 4 / 13; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 0; align-items: start; }
+.case-grid .case-row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Плашки фестиваля в левой колонке, под «О проекте» */
+.case-aside__awards { display: flex; gap: 10px; margin: 0 0 28px; }
+.case-aside__meta + .case-aside__awards { margin-top: 12px; }
+.case-aside__awards a { display: block; }
+.case-aside__awards img { display: block; width: 64px; height: auto; border-radius: 6px; }
+@media (max-width: 900px) { .case-grid .case-row { grid-column: 1 / -1; } }
+@media (max-width: 600px) {
+  .case-grid .case-fig { margin-inline: 0; }
+  .case-fig figcaption { font-size: 14px; margin-top: 8px; }
+  .case-grid .case-row { gap: 10px; }
+  .case-aside__awards img { width: 56px; }
+}
+/* Телефон: ролик в шапке кейса ровно в ширину экрана. При дробной ширине (375,33 px) видео рисуется отдельным слоем
+   с округлением, и по бокам просвечивали тонкие светлые полоски фона. Чуть увеличиваем видео внутри рамки — щелей нет */
+@media (max-width: 600px) {
+  .case-hero .case-hero__media--video { width: 100vw; margin-inline: calc(50% - 50vw); }
+  .case-hero .case-hero__media--video video { transform: scale(1.01); }
+}

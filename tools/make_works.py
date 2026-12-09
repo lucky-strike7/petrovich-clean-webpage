@@ -29,6 +29,11 @@ items = [w for w in DATA['items'] if not w.get('hidden')]
 # Сначала крупные проекты целиком (их экспонаты отдельно видны на страницах тегов), потом отдельные работы, новые выше
 entries = [dict(pr, kind=pr['short'], desc=pr['meta'], meta=pr['where']) for pr in DATA['projects']]
 entries += [dict(w, meta=f"{w['year']}&nbsp;· {w['kind']}") for w in sorted((w for w in items if not w.get('project')), key=work_order)]
+# Ручные перестановки: работа встает сразу после указанной (счетчик — после «Страны Света», перед Реферусом)
+AFTER = {'counter': 'strana-sveta'}
+for _id, _prev in AFTER.items():
+    _w = next(e for e in entries if e.get('id') == _id); entries.remove(_w)
+    entries.insert(next(k for k, e in enumerate(entries) if e.get('id') == _prev) + 1, _w)
 
 def chips(tags, count):
     # Число работ у тега видно только на десктопе (на телефоне скрыто в CSS)

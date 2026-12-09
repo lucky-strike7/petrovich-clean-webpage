@@ -154,6 +154,21 @@
 Ссылка: works/strana-sveta/
 Обзор: Video/strana-sveta-2025.mp4
 
+## counter
+Название: Счетчик подписчиков YouTube
+Что это: Советский электросчетчик, который считает подписчиков нашего канала
+Год: 2026
+Что делаем: product-design
+Описание: Можно ли научить советский электросчетчик считать подписчиков? Мы оставили родные корпус, диск и барабаны, заменили передачу двумя моторами и подключили контроллер по Wi-Fi.
+Где и когда: Собственный проект студии, 2026
+Картинка: fresh/media/archive/counter.jpg
+Обложка крупной: fresh/media/archive/counter-big.jpg
+Картинка, телефон: fresh/media/archive/counter-m.webp
+Превью: fresh/media/archive/counter-big.mp4
+Крупное видео: fresh/media/archive/counter-big.mp4
+Крупное видео, телефон: fresh/media/archive/counter-big-m.mp4
+Ссылка: works/counter/
+
 ## referus
 Название: Реферус
 Что это: Игра для стенда «Арнест-Юнирус» на Иннопроме

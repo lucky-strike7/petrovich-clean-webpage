@@ -13,7 +13,10 @@
     if (!src || !widths) return src;
     const [base, ...rest] = widths.split(' ').map(Number);
     const list = [base, ...rest].sort((a, b) => a - b);
-    const need = (box?.getBoundingClientRect().width || innerWidth) * Math.min(devicePixelRatio || 1, 2);
+    // Широкий ролик в плитке обрезается по бокам (object-fit: cover) и растягивается по высоте,
+    // поэтому считаем и от высоты блока: при нехватке пикселей мелкие блики мерцают и кадр «дрожит»
+    const r = box?.getBoundingClientRect();
+    const need = Math.max(r?.width || innerWidth, (r?.height || 0) * 16 / 9) * Math.min(devicePixelRatio || 1, 2);
     const w = saveData ? list[0] : (list.find(x => x >= need * 0.9) ?? list[list.length - 1]);
     return w === base ? src : src.replace(/\.mp4(\?|$)/, `-${w}.mp4$1`);
   };
@@ -403,9 +406,13 @@
       const mobileSrc = phoneReview.matches && el.dataset.videoMobile;
       mv.src = mobileSrc ? el.dataset.videoMobile : sizedSrc(el.dataset.video, el.dataset.videoWidths, null);
       // Вертикальная версия для телефона (шоурил 4:5): окно принимает ее пропорции, а не 16:9
-      const ratio = mobileSrc && el.dataset.videoMobileRatio;
+      // Вертикальный ролик (шорт 9:16, data-video-ratio="9 / 16") — окно тоже вертикальное, на любом экране
+      const ratio = (mobileSrc && el.dataset.videoMobileRatio) || el.dataset.videoRatio;
       modal.classList.toggle('is-portrait', !!ratio);
-      if (ratio) modal.style.setProperty('--ratio', ratio); else modal.style.removeProperty('--ratio');
+      if (ratio) {
+        const [rw, rh] = ratio.split('/').map(Number);
+        modal.style.setProperty('--ratio', ratio); modal.style.setProperty('--rw', rw / rh);
+      } else { modal.style.removeProperty('--ratio'); modal.style.removeProperty('--rw'); }
       document.dispatchEvent(new CustomEvent('pb:goal', { detail: { name: 'video_open' } }));
       lenis?.stop(); // страница под окном не прокручивается
       mv.play().catch(() => {});
