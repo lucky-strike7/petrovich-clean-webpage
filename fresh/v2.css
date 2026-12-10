@@ -897,3 +897,11 @@ button.card__kind { background: none; border: 0; padding: 0; text-align: left; j
   .case-hero .case-hero__media--video { width: 100vw; margin-inline: calc(50% - 50vw); }
   .case-hero .case-hero__media--video video { transform: scale(1.01); }
 }
+/* Счетчик, «Да, это реальный объект»: на телефоне без кадра с Артемом (он же обложка видео выше),
+   крупно сборка, под ней две маленькие — прототип и подбор мотора. На компьютере как было */
+.case-phone { display: none; }
+@media (max-width: 600px) {
+  .case-grid .case-desk { display: none; }
+  .case-grid .case-row--build .case-phone { display: block; }
+  .case-grid .case-row--build > :first-child { grid-column: 1 / -1; }
+}
